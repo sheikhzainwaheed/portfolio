@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POS for wholesale and retail shops | Sheikh's Consultancy</title>
+  <meta name="description" content="A shop POS for Windows, Linux, web and Android. Look around the real screens, try a sale, then message us on WhatsApp.">
+  <meta name="theme-color" content="#08090b">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%236fe0c6'/%3E%3Cpath fill='%2306110e' d='M4 3h8v10l-2-1.5L8 13l-2-1.5L4 13z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="page.js"></script>
+</head>
+<body>
+  <a class="skip visually-hidden-focusable" href="#main">Skip to content</a>
+
+  <header>
+    <div class="container d-flex flex-wrap align-items-center justify-content-between py-3">
+      <a class="studio" href="#main">Sheikh's Consultancy</a>
+      <nav aria-label="Page" class="d-flex flex-wrap align-items-center">
+        <a href="#platforms">Platforms</a>
+        <a href="#features">Features</a>
+        <a href="#custom">Custom work</a>
+        <a class="btn btn-primary" href="#contact">Contact us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1 id="hero-title">Sell even when the internet is down.</h1>
+          <p>A POS for wholesale and retail shops. Windows, Linux and Android work offline. The web version runs online.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-primary btn-lg" href="#till-section">Try a sale</a>
+            <a class="btn btn-outline-light btn-lg" href="#custom">Custom apps</a>
+          </div>
+        </div>
+        <div id="hero-stage" class="hero-stage">
+          <div class="hero-screen"><img src="images/pos/desk-cashbook.webp" width="1600" height="1000" fetchpriority="high" alt="Daily cash book in the POS on a computer, listing sales and expenses"></div>
+          <div class="hero-phone phone-frame"><img src="images/pos/phone-dashboard.webp" width="720" height="1558" alt="POS home screen on a phone: receipt, sales invoice, purchases, payment and expenses"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="till-section" aria-labelledby="till-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="till-title">Ring up a sale</h2>
+          <p>Click a barcode, take the cash and the receipt prints. This demo follows the POS selling screen.</p>
+        </div>
+
+        <div class="till-controls d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <fieldset id="device-picker" class="segmented">
+            <legend class="visually-hidden">Try the till on</legend>
+            <input class="btn-check" type="radio" name="device" id="dev-desktop" value="desktop" checked>
+            <label class="btn" for="dev-desktop">Windows / Linux</label>
+            <input class="btn-check" type="radio" name="device" id="dev-web" value="web">
+            <label class="btn" for="dev-web">Web</label>
+            <input class="btn-check" type="radio" name="device" id="dev-android" value="android">
+            <label class="btn" for="dev-android">Android</label>
+          </fieldset>
+          <div class="form-check form-switch internet">
+            <input class="form-check-input" type="checkbox" role="switch" id="online" checked>
+            <label class="form-check-label" for="online">Internet</label>
+          </div>
+        </div>
+
+        <div class="bench">
+          <div id="items" class="tags" role="group" aria-label="Items"></div>
+
+          <div class="till-spot">
+            <div id="till" class="till" data-device="desktop">
+              <div class="address" aria-hidden="true"><span>POS in a browser</span></div>
+              <div class="screen">
+                <div class="screen-bar">
+                  <strong>Sample Traders</strong>
+                  <span id="net-status">Internet on</span>
+                </div>
+                <noscript><p class="p-3 mb-0">Turn on JavaScript to use the till. The receipt shows a finished sample sale.</p></noscript>
+                <div class="screen-body">
+                  <div class="bill">
+                    <form id="scan-form" novalidate>
+                      <label class="form-label" for="barcode">Barcode</label>
+                      <div class="input-group">
+                        <input class="form-control" id="barcode" inputmode="numeric" autocomplete="off" aria-describedby="scan-hint scan-error">
+                        <button class="btn btn-teal" type="submit">Add</button>
+                      </div>
+                      <div id="scan-hint" class="hint">Or type 1001 and press Enter.</div>
+                      <div id="scan-error" class="field-error" role="alert"></div>
+                    </form>
+                    <p id="scan-result" class="scan-result" role="status"></p>
+                    <h3 class="visually-hidden">Bill</h3>
+                    <ul id="cart" class="list-unstyled"></ul>
+                    <div id="cart-error" class="field-error" role="alert"></div>
+                  </div>
+                  <div class="pay">
+                    <p class="total"><span>Total</span> <output id="total">Rs 0</output></p>
+                    <form id="cash-form" novalidate>
+                      <label class="form-label" for="cash">Cash received (Rs)</label>
+                      <input class="form-control" id="cash" inputmode="numeric" autocomplete="off" aria-describedby="pay-error">
+                      <button class="btn btn-pay w-100" type="submit">Take cash</button>
+                    </form>
+                    <div id="pay-error" class="field-error" role="alert"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="demo-note">Demo with sample products</p>
+          </div>
+
+          <div class="printer">
+            <div class="printer-slot" aria-hidden="true"></div>
+            <div class="paper-window">
+              <div id="receipt" class="receipt">
+                <p class="receipt-head">Sample Traders<br>Receipt 1</p>
+                <table>
+                  <caption class="visually-hidden">Sample receipt</caption>
+                  <tbody>
+                    <tr><th scope="row">2 x Sugar 1 kg</th><td>320</td></tr>
+                    <tr><th scope="row">1 x Black Tea 450 g</th><td>950</td></tr>
+                  </tbody>
+                  <tfoot>
+                    <tr class="receipt-total"><th scope="row">Total</th><td>Rs 1,270</td></tr>
+                    <tr><th scope="row">Cash</th><td>Rs 1,500</td></tr>
+                    <tr><th scope="row">Change</th><td>Rs 230</td></tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+            <button id="new-sale" class="btn btn-outline-light" type="button" hidden>New sale</button>
+          </div>
+          <div id="live" class="visually-hidden" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms" aria-labelledby="platforms-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="platforms-title">Same POS on every platform</h2>
+          <p>Pick a platform, then look around the real screens. Each device keeps its own sales and stock.</p>
+        </div>
+        <div class="viewer">
+          <fieldset id="view-platform" class="platform-list">
+            <legend class="visually-hidden">Platform</legend>
+            <input class="btn-check" type="radio" name="view" id="view-desktop" value="desktop" checked>
+            <label for="view-desktop"><b>Windows and Linux</b><span>For the main counter</span><em>Sells without internet</em></label>
+            <input class="btn-check" type="radio" name="view" id="view-android" value="android">
+            <label for="view-android"><b>Android</b><span>For the shop floor</span><em>Sells without internet</em></label>
+            <input class="btn-check" type="radio" name="view" id="view-web" value="web">
+            <label for="view-web"><b>Web</b><span>For any browser, nothing to install</span><em class="needs">Always needs internet</em></label>
+          </fieldset>
+          <div class="view-main">
+            <div id="view-frame" class="view-frame" data-view="desktop">
+              <div class="address" aria-hidden="true"><span>POS in a browser</span></div>
+              <img id="view-image" src="images/pos/desk-sell.webp" width="1600" height="1000" loading="lazy" alt="Selling screen on Windows and Linux">
+            </div>
+            <fieldset id="view-screen" class="segmented">
+              <legend class="visually-hidden">Screen</legend>
+              <input class="btn-check" type="radio" name="screen" id="screen-sell" value="sell" checked>
+              <label class="btn" for="screen-sell">Selling</label>
+              <input class="btn-check" type="radio" name="screen" id="screen-cashbook" value="cashbook">
+              <label class="btn" for="screen-cashbook">Cash book</label>
+              <input class="btn-check" type="radio" name="screen" id="screen-items" value="items">
+              <label class="btn" for="screen-items">Items</label>
+              <input class="btn-check" type="radio" name="screen" id="screen-parties" value="parties">
+              <label class="btn" for="screen-parties">Customers</label>
+              <input class="btn-check" type="radio" name="screen" id="screen-ledger" value="ledger">
+              <label class="btn" for="screen-ledger">Ledger</label>
+            </fieldset>
+            <p class="demo-note">Real POS screens with sample data</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title" class="visually-hidden">Features</h2>
+
+        <div class="feature feature-offline">
+          <div>
+            <h3>Cut the internet. Keep the queue moving.</h3>
+            <p>Turn it off here and see which tills still sell. The demo above follows the same switch.</p>
+            <button id="net-toggle" class="btn btn-primary btn-lg" type="button">Turn the internet off</button>
+          </div>
+          <ul class="status-board list-unstyled">
+            <li data-status="desktop"><span>Windows / Linux</span> <strong>Selling</strong></li>
+            <li data-status="android"><span>Android</span> <strong>Selling</strong></li>
+            <li data-status="web"><span>Web</span> <strong>Selling</strong></li>
+          </ul>
+        </div>
+
+        <div class="feature feature-stock">
+          <div class="stock-shot"><img src="images/pos/desk-rates.webp" width="1600" height="1000" loading="lazy" alt="Rate list in the POS with item names, barcodes and sale prices"></div>
+          <div>
+            <h3>Every item has a barcode and a price.</h3>
+            <p>Scan at the counter and the item goes on the bill. Stock is counted by batch and goes down with each sale.</p>
+          </div>
+        </div>
+
+        <div class="feature feature-udhaar">
+          <div>
+            <h3>Udhaar without the notebook.</h3>
+            <p>Make a sales invoice in the customer's name and it goes on their ledger. The print shows what they owed before and what they owe now.</p>
+          </div>
+          <div class="udhaar-pair">
+            <img class="ledger-shot" src="images/pos/desk-ledger.webp" width="1600" height="1000" loading="lazy" alt="Party ledger in the POS: each credit sale to Sample Customer A and the running balance">
+            <img class="real-receipt" src="images/pos/print-receipt.webp" width="800" height="838" loading="lazy" alt="Printed sales invoice for Sample Customer A: total 800, previous balance 6600, current balance 7400">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="custom" aria-labelledby="custom-title">
+      <div class="container custom-grid">
+        <div>
+          <h2 id="custom-title">Need an app that isn't a till?</h2>
+          <p>We built this POS for desktop, web and Android. We can build an app for the way your business works too. Tell us what your staff do by hand today, and which devices they use.</p>
+          <a class="btn btn-outline-light btn-lg" href="#contact">Describe your app</a>
+        </div>
+        <ul class="by-hand list-unstyled" aria-label="Work often still done by hand">
+          <li>Orders written in a notebook</li>
+          <li>Stock counted on paper</li>
+          <li>Phone calls to ask a price</li>
+          <li>The same bill copied twice</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">See it running in your shop.</h2>
+        <p>WhatsApp opens with the first line already written.</p>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-dark btn-lg" href="https://wa.me/923035200224?text=I%20want%20to%20see%20the%20POS">WhatsApp: see the POS</a>
+          <a class="btn btn-outline-dark btn-lg" href="https://wa.me/923035200224?text=I%20want%20a%20custom%20app">WhatsApp: custom app</a>
+        </div>
+        <p class="email">Our WhatsApp number is <a href="https://wa.me/923035200224">0303 5200224</a>. Or email <a href="mailto:sheikhzainwaheed@gmail.com">sheikhzainwaheed@gmail.com</a>.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
